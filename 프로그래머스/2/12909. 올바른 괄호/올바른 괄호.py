@@ -1,12 +1,13 @@
 def solution(s):
-    stack = []
-
-    for ch in s:
-        if ch == '(':
-            stack.append(ch)
+    
+    cnt = 0
+    
+    for c in s:
+        if c == '(':
+            cnt += 1
         else:
-            if not stack:
-                return False
-            stack.pop()
-
-    return not stack
+            cnt -= 1
+        if cnt < 0:
+            return False
+        
+    return cnt == 0
