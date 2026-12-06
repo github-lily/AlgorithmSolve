@@ -1,10 +1,17 @@
-
-            
 def solution(s):
-    stack = []
-    for ch in s:
-        if stack and stack[-1] == ch:
-            stack.pop()
-        else:
-            stack.append(ch)
-    return 1 if not stack else 0
+    text = []
+    
+    for i in range(len(s)) :
+        if not text :
+            text.append(s[i])
+            
+        elif text[-1] == s[i] :
+            text.pop()
+        
+        else :
+            text.append(s[i])
+            
+    if text :
+        return 0
+    
+    return 1
