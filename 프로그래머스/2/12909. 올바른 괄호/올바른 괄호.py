@@ -1,13 +1,14 @@
-def solution(s):
+def solution(sens):
+    stack = []
+    for s in sens :
+        if s == ')' :
+            if not stack :
+                return False
+            stack.pop()
+        else :
+            stack.append(s)
+            
+    if stack :
+        return False
     
-    cnt = 0
-    
-    for c in s:
-        if c == '(':
-            cnt += 1
-        else:
-            cnt -= 1
-        if cnt < 0:
-            return False
-        
-    return cnt == 0
+    return True
