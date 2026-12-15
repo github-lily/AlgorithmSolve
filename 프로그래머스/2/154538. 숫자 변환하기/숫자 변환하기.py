@@ -1,23 +1,16 @@
-from collections import deque
-
 def solution(x, y, n):
-    q = deque([(x,0)])
-    v = [0] * 1000001
-    v[x] = 1
-    
-    while q :
-        cur, cnt = q.popleft()
-        
-        if cur == y :
-            return cnt
-        
-        if cur > y :
+    dp = [float('inf')] * (y + 1)
+    dp[x] = 0
+
+    for i in range(x, y + 1):
+        if dp[i] == float('inf'):
             continue
-        
-        for nxt in ((cur+n, cur*2, cur*3)) :
-            if nxt <= y and v[nxt] == 0 :
-                v[nxt] = 1
-                q.append((nxt,cnt+1))
-        
-    
-    return -1
+
+        for nxt in (i + n, i * 2, i * 3):
+            if nxt <= y:
+                dp[nxt] = min(dp[nxt], dp[i] + 1)
+
+    if dp[y] == float('inf'):
+        return -1
+
+    return dp[y]
