@@ -1,10 +1,11 @@
-def solution(A, B):
+def solution(A,B):
+    n = len(A)
+
     A.sort()
-    B.sort(reverse=True)
-
+    B.sort(reverse = True)
     ans = 0
-
-    for i in range(len(A)):
-        ans += A[i] * B[i]
-
+    
+    for i in range(n) :
+        ans += A[i]*B[i]
+    
     return ans
